@@ -18,24 +18,37 @@ the maintainer, who'll give you access.
 
 ### 2. Install the tools
 
-You need [Git](https://git-scm.com/downloads), [Python 3.11 or newer](https://www.python.org/downloads/)
-and [Node 18 or newer](https://nodejs.org). On Windows, run everything in
-[WSL](https://learn.microsoft.com/windows/wsl/install), which also gives you `make`.
+You need two tools: [Git](https://git-scm.com/downloads) and
+[uv](https://docs.astral.sh/uv/getting-started/installation/). uv sets up Python for you, so
+you don't need to install Python yourself.
+
+- **Mac:** `brew install git uv`
+- **Windows:** in PowerShell, `winget install Git.Git astral-sh.uv`, then open a new terminal.
+- **Linux:** Git from your package manager, then `curl -LsSf https://astral.sh/uv/install.sh | sh`.
 
 ### 3. Start the app
 
 ```bash
 git clone <this repo>
 cd scribe_dump
-make review
+uv run review_server.py
 ```
 
-The first run takes a few minutes, then the app opens in your browser at
-http://127.0.0.1:4321. Keep the terminal open while you work, and press Ctrl-C there to stop.
-Next time, run `make review` from the same folder.
+The first run takes a minute while uv downloads what the app needs, then the app opens in
+your browser at http://127.0.0.1:4321. Keep the terminal open while you work, and press
+Ctrl-C there to stop. Next time, run `uv run review_server.py` from the same folder.
 
-**Using Claude Code?** Open it in this folder and ask it to set up the review app.
-[CLAUDE.md](CLAUDE.md) tells it what to do.
+**Using a coding agent** (Claude Code, Codex, Cursor or similar)? Give it this prompt instead
+of doing steps 2 and 3 yourself:
+
+```text
+Set up the Scribe review app on my computer. If this repo isn't cloned yet, clone
+<this repo> first. Then follow "Setting up the review app" in its CLAUDE.md: check and
+install the tools, run the app, and confirm it's working. Don't ask for my Hugging Face
+token. I'll paste it into the app myself.
+```
+
+[AGENTS.md](AGENTS.md) points agents to the same instructions.
 
 ### 4. Connect Hugging Face
 
@@ -80,15 +93,18 @@ and stay local. The published copy is
 | `review_admin.py` | maintainer: make batches, merge reviews, finalise |
 | `review_server.py` | reviewer: local server behind the review app |
 | `app/` | the review app (React, Vite) |
+| `app/dist/` | the built app, committed so reviewers don't need Node. Rebuild with `make app` |
 | `reviewers.txt` | Hugging Face usernames whose reviews are accepted |
 | `migrate_schema_v2.py` | one-off v1 → v2 metadata migration; keeps `metadata.v1.json` |
-| `test_*.py`, `app/e2e/` | checks, run with `make test` |
+| `tests/`, `app/e2e/` | checks, run with `make test` |
 
 ### Prerequisites
 
 - **ffmpeg and ffprobe** on PATH (`brew install ffmpeg`).
 - **Python 3.11+**. `extract_peaks.py` uses `audioop`, which Python 3.13 removed.
-- **Node 18+** for the review app.
+- **uv** for `make review`, the same command reviewers run.
+- **Node 18+**, only to change the review app. After editing anything in `app/`, run
+  `make app` and commit `app/dist/` with your change. `make test` fails if you forget.
 - Whisper: `pip install -r requirements.txt` (Apple Silicon). The ~3 GB model downloads
   on the first run.
 
@@ -102,7 +118,7 @@ python3 build_metadata.py    # add new files to metadata.json; --collection name
 python3 segment_audio.py     # FLAC and segments
 python3 extract_peaks.py     # waveforms
 python3 transcribe.py        # both Whisper tasks; --limit N to smoke-test
-python3 test_metadata.py     # durations and segments are sane
+python3 -m tests.test_metadata   # durations and segments are sane
 ```
 
 Every step is incremental and safe to re-run. `transcribe.py` is safe to stop with Ctrl-C.
@@ -113,8 +129,10 @@ their timeline, so they're usable like any other clip.
 ### Tests
 
 ```bash
-make test                                                   # everything offline
-SCRIBE_LIVE_REPO=<you>/<test-repo> python3 test_review_live.py   # against the real Hub
+make test                                                      # everything offline
+SCRIBE_LIVE_REPO=<you>/<test-repo> python3 -m tests.test_review_live   # against the real Hub
 ```
 
-`test_review_ui.py` drives the app in Chrome with real audio. It needs `cd app && npm ci`.
+Run tests from the repo root as modules (`python3 -m tests.<name>`), so they can import
+the scripts. `tests/test_review_ui.py` drives the committed build in Chrome with real
+audio. It needs ffmpeg and `cd app && npm ci`.

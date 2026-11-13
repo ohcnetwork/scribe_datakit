@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-check for hf_export — run: python3 test_hf_export.py"""
+"""Self-check for hf_export — run: python3 -m tests.test_hf_export"""
 import os, tempfile
 from hf_export import card, joined, recording_row, segment_row, select_clips, seg_id, write_rows
 from segment_audio import blank_segment

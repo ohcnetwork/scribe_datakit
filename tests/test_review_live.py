@@ -3,7 +3,7 @@
 
 Skipped unless you name a throwaway repo you own:
 
-    SCRIBE_LIVE_REPO=<you>/<test-repo> python3 test_review_live.py
+    SCRIBE_LIVE_REPO=<you>/<test-repo> python3 -m tests.test_review_live
 """
 import json, os, sys, tempfile, time
 
@@ -17,7 +17,7 @@ def main():
     from huggingface_hub import CommitOperationAdd
     from review_admin import batch_payload, merge_all, make_batches
     from review_server import Hub, Reviewer
-    from test_review_workflow import clip, review_everything
+    from tests.test_review_workflow import clip, review_everything
 
     hub = Hub(REPO)
     user = hub.username()

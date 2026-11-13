@@ -82,7 +82,7 @@ shows as Finished and you can claim another.
 ## Stopping and coming back
 
 Your work saves as you go. Press Ctrl-C in the terminal to stop. To come back, run
-`make review` from the same folder and choose **Continue**.
+`uv run review_server.py` from the same folder and choose **Continue**.
 
 Your work stays on this computer until you submit, so finish a batch on the machine you
 started it on, and don't delete the `review_work` folder.

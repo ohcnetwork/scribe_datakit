@@ -5,12 +5,12 @@ Guards the duration/corruption logic: the whole reason that code exists is that
 raw last-packet pts leaks 24h+ gap-filled durations from 256KB files. If that
 logic breaks, durations blow up again and these asserts fail.
 
-    python test_metadata.py      # run after build_metadata.py
+    python3 -m tests.test_metadata      # run after build_metadata.py
 """
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
-HERE = os.path.dirname(__file__)
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 META = os.path.join(HERE, "metadata.json")
 AUDIO_DIR = os.path.join(HERE, "audio")
 STATUSES = ("pending", "reviewed", "qa_complete", "final", "flagged")

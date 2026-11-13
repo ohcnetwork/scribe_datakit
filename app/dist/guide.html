@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0; }</style>
+<script>try { var t = localStorage.getItem("scribe-theme"); if (t) document.documentElement.dataset.theme = t } catch (e) {}</script>
+<title>Scribe Reviewer Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<link rel="stylesheet" href="/guide/guide.css">
+
+<header class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Scribe speech dataset · for reviewers</span>
+    <h1>Listen. Fix the text. Send it back.</h1>
+    <p class="lede">Whisper has written a first draft for each clinical recording. You check that draft against the audio, so the speech models trained on it learn from text a person has confirmed.</p>
+    <div class="actions">
+      <a class="btn solid" href="#batches">Start your first batch</a>
+      <a class="btn line" href="#writing">How to write the text</a>
+      <a class="btn line" href="#help">If something goes wrong</a>
+    </div>
+  </div>
+  <div class="recording" aria-hidden="true">
+    <svg id="wave" viewBox="0 0 880 132" preserveAspectRatio="none"></svg>
+    <div class="times"><span>segment 1 · 0:00</span><span>segment 2 · 0:28</span><span>3 · 0:47</span></div>
+  </div>
+  <p class="caption">An illustration of one recording. Long recordings are cut at natural pauses into segments of up to 28 seconds, and you review one segment at a time.</p>
+</header>
+
+<main class="wrap">
+  <section id="batches">
+    <div class="head">
+      <span class="eyebrow">Stage 1 of 4</span>
+      <h2>Claim a batch</h2>
+      <p class="muted">A batch is about 30 minutes of audio, split across a few dozen recordings. The app calls each recording a clip. Plan on it taking several sittings, because you listen to everything at least once.</p>
+    </div>
+    <figure class="shot"><img src="guide/batches.png" width="1180" height="560" alt="The Review batches page, listing five batches in different states." loading="lazy"><figcaption>The Batches page. Names and text in these pictures are examples.</figcaption></figure>
+    <p>Choose <b>Claim</b> on any available batch. The button shows <b>Downloading…</b> while the audio comes to your computer, which can take a few minutes. The audio then stays on your computer.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>What you see</th><th>What it means</th><th>What you can do</th></tr></thead>
+      <tbody>
+        <tr><td>Available</td><td>Nobody has it</td><td>Choose <b>Claim</b></td></tr>
+        <tr><td>Claimed by you</td><td>You're working on it</td><td>Choose <b>Continue</b></td></tr>
+        <tr><td>Claimed by someone else</td><td>Another reviewer has it</td><td>Pick a different batch</td></tr>
+        <tr><td>Submitted, waiting for the maintainer</td><td>You've sent it in</td><td>Choose <b>Open</b> to look at it or make a fix</td></tr>
+        <tr><td>Finished by someone</td><td>Accepted into the dataset</td><td>Nothing more to do</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Batch names with <code>qa</code> in them are second checks. See <a href="#qa">QA batches</a>.</p>
+  </section>
+
+  <section id="batch">
+    <div class="head">
+      <span class="eyebrow">Stage 2 of 4</span>
+      <h2>Work through the clips</h2>
+    </div>
+    <figure class="shot"><img src="guide/batch.png" width="1180" height="640" alt="A batch page showing 3 of 6 clips done, with a Next clip button and a list of clips marked Done, Flagged or To do." loading="lazy"><figcaption>The batch page shows how far you've got.</figcaption></figure>
+    <p>Choose <b>Start reviewing</b>, or <b>Next clip</b> if you've already begun. The app moves you to the next clip each time you finish one, so you rarely need this page. You can also open any clip in the list to look at it again or change it, up until you submit.</p>
+  </section>
+
+  <section id="clip">
+    <div class="head">
+      <span class="eyebrow">Stage 3 of 4</span>
+      <h2>Review a clip</h2>
+      <p class="muted">Do these steps for each clip. Most of your time goes on step 4.</p>
+    </div>
+    <figure class="shot"><img src="guide/clip.png" width="1180" height="1000" alt="The clip page: a waveform player, the spoken languages and category boxes, and two segments. The first has both boxes marked Reviewed. The second still has Accept as is buttons." loading="lazy"><figcaption>The first segment here is reviewed. The second still needs checking.</figcaption></figure>
+    <ol class="steps">
+      <li><div class="body">
+        <h3>Listen to the whole clip</h3>
+        <p>Press the large play button, or click the waveform to jump to a point. Hearing it all first gives you the context for each part.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>Type the spoken languages</h3>
+        <p>Enter a code for each language you hear, separated by commas, such as <code>ml, en</code>. The grey hint shows Whisper's guess, which is often wrong, so go by what you hear.</p>
+        <div class="table-wrap"><table class="codes">
+          <tbody>
+            <tr><td><code>ml</code> Malayalam</td><td><code>en</code> English</td><td><code>hi</code> Hindi</td><td><code>ta</code> Tamil</td></tr>
+            <tr><td><code>kn</code> Kannada</td><td><code>te</code> Telugu</td><td><code>bn</code> Bengali</td><td><code>mr</code> Marathi</td></tr>
+          </tbody>
+        </table></div>
+        <p>If you enter only <code>en</code>, the translation boxes disappear, because English audio doesn't need translating.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>Pick a category</h3>
+        <div class="table-wrap"><table>
+          <tbody>
+            <tr><td><code>medical-scribe</code></td><td>Clinical speech, such as a consultation or dictated note</td></tr>
+            <tr><td><code>noisy-background</code></td><td>Speech with a lot of noise behind it</td></tr>
+            <tr><td><code>random</code></td><td>Speech that isn't clinical</td></tr>
+            <tr><td><code>music</code></td><td>Mostly music</td></tr>
+            <tr><td><code>silence</code></td><td>Nothing to hear</td></tr>
+            <tr><td><code>test</code></td><td>Someone testing the microphone</td></tr>
+            <tr><td><code>uncategorized</code></td><td>The starting value. Leave it only if nothing else fits.</td></tr>
+          </tbody>
+        </table></div>
+      </div></li>
+      <li><div class="body">
+        <h3>Check each segment</h3>
+        <p>A long clip is cut into segments at natural pauses. Each one has a small play button that plays only that part, so you can replay a phrase as often as you need.</p>
+        <p>Each segment has a <b>Transcript</b> box and a <b>Translation</b> box. Whisper's text is shown in grey above each box, and it starts off in the box ready for you to edit. For each box, do one of these:</p>
+        <ul class="plain">
+          <li><b>It's right:</b> choose <b>Accept as is</b>.</li>
+          <li><b>It's wrong:</b> type your correction in the box. It saves when you click away.</li>
+          <li><b>There's no real speech:</b> tick <b>No usable speech</b>. That segment then needs no text.</li>
+        </ul>
+        <p>A box shows <b>Reviewed</b> once it counts, and the segment turns green. A box you haven't touched doesn't count, even if Whisper's text was right.</p>
+        <p>If you've been asked to annotate in English only, review just the Translation box and leave the Transcript box alone. Your maintainer will tell you which applies.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>Finish the clip</h3>
+        <p>The bottom bar counts the segments left. When it reaches zero, choose <b>Mark reviewed</b>. The app saves the clip and opens the next one.</p>
+        <p>If there's a problem with the whole clip, such as the wrong audio or sound that won't play, choose <b>Flag clip</b> instead. You don't need to finish its segments first, and the maintainer will decide what to do with it.</p>
+      </div></li>
+    </ol>
+    <figure class="segment" style="margin:0">
+      <div class="seg-top"><span>Example correction</span><span>invented for this guide</span></div>
+      <div class="seg-body">
+        <div class="seg-col">
+          <span class="lbl">Whisper's translation</span>
+          <p>The patient has had <span class="wrong">fever</span> for three days. Give paracetamol <span class="wrong">50</span> mg.</p>
+        </div>
+        <div class="seg-col">
+          <span class="lbl">After your review</span>
+          <p>The patient has had <span class="right">no fever</span> for three days. Give paracetamol <span class="right">500</span> mg.</p>
+        </div>
+      </div>
+    </figure>
+    <p class="muted">Two small changes reversed the clinical meaning, and Whisper's version still read smoothly. That's why every line gets checked against the audio.</p>
+  </section>
+
+  <section id="writing">
+    <div class="head"><h2>How to write the text</h2></div>
+    <div class="rules">
+      <div><h3>Transcript</h3><p>Write what was said, in the language it was said, such as <span class="ml">പനി ഇല്ല</span>. Leave out "um" and false starts unless they change the meaning.</p></div>
+      <div><h3>Translation</h3><p>Translate what was said. Don't summarise, tidy up or add anything.</p></div>
+      <div><h3>English words in other speech</h3><p>Keep them in English letters, such as <code>patient</code> or <code>paracetamol</code>.</p></div>
+      <div><h3>Can't make out a word</h3><p>Write <code>[unclear]</code>. Don't guess.</p></div>
+    </div>
+    <div class="danger">
+      <h3>Take extra care with these</h3>
+      <p>Write numbers, units and doses exactly as spoken, and listen again if you're unsure. Doses, left and right, and negation such as "no fever" need the closest attention, because one wrong word changes the meaning.</p>
+    </div>
+    <p>Whisper sometimes invents text during silence or noise, such as "thanks for watching". If you can't hear it in the audio, take it out.</p>
+  </section>
+
+  <section id="submit">
+    <div class="head">
+      <span class="eyebrow">Stage 4 of 4</span>
+      <h2>Submit the batch</h2>
+    </div>
+    <p>When every clip is Done or Flagged, the batch page shows <b>Submit batch</b>. Choose it to send your work to the maintainer. The batch then shows as <b>Submitted, waiting for the maintainer</b>.</p>
+    <p>If the maintainer asks for a fix, go to the Batches page and choose <b>Open</b> on that batch. Make the change, then choose <b>Submit batch</b> again. Your new work replaces what you sent before.</p>
+    <p>Once the maintainer accepts it, the batch shows as <b>Finished</b>, and you can claim another.</p>
+  </section>
+
+  <section id="pause">
+    <div class="head"><h2>Stopping and coming back</h2></div>
+    <p>Your work saves as you go, so you can stop at any point. To stop, press Ctrl-C in the terminal. To come back, run <code>uv run review_server.py</code> from the same folder, then choose <b>Continue</b> on your batch.</p>
+    <div class="danger">
+      <h3>Your work is on this computer until you submit</h3>
+      <p>Finish a batch on the computer you started it on, and don't delete the <code>review_work</code> folder. If you can't finish a batch, tell the maintainer so someone else can take it.</p>
+    </div>
+  </section>
+
+  <section id="qa">
+    <div class="head"><h2>QA batches</h2></div>
+    <p>A QA batch is a second check. It works the same way, but the boxes start with the first reviewer's text instead of only Whisper's. Check that text against the audio, fix anything that's wrong and choose <b>Mark QA complete</b> at the end of each clip.</p>
+  </section>
+
+  <section id="process">
+    <div class="head">
+      <h2>The whole process</h2>
+      <p class="muted">Where a recording goes, from upload to dataset release. Your part is highlighted.</p>
+    </div>
+    <div>
+      <div class="flow-key"><span>Who</span><span>Stage</span><span>Status after</span></div>
+      <ol class="flow">
+        <li><span class="who">Maintainer</span><div class="text"><h3>Add a collection</h3><p>Recordings come in as a named collection.</p></div><span class="status">pending</span></li>
+        <li><span class="who">Automatic</span><div class="text"><h3>Cut into segments</h3><p>Each recording is split at pauses, up to 28 seconds per segment.</p></div><span class="status">pending</span></li>
+        <li><span class="who">Whisper</span><div class="text"><h3>Write the first draft</h3><p>Whisper produces a transcript and an English translation for each segment. This machine text is kept apart from your text and is never overwritten.</p></div><span class="status">pending</span></li>
+        <li><span class="who">Maintainer</span><div class="text"><h3>Publish batches</h3><p>Recordings are grouped into batches of about 30 minutes.</p></div><span class="status">pending</span></li>
+        <li class="you"><span class="who">You</span><div class="text"><h3>Review and submit</h3><p>You claim a batch, correct it against the audio and submit it.</p></div><span class="status">reviewed or flagged</span></li>
+        <li><span class="who">Maintainer</span><div class="text"><h3>Check and accept</h3><p>Your submission is checked, then added to the dataset with your username as the reviewer.</p></div><span class="status">reviewed</span></li>
+        <li><span class="who">QA reviewer</span><div class="text"><h3>Second check, if needed</h3><p>Another person checks the text against the audio and fixes anything wrong.</p></div><span class="status">qa_complete</span></li>
+        <li><span class="who">Maintainer</span><div class="text"><h3>Finalize</h3><p>Only the maintainer can mark a recording final.</p></div><span class="status">final</span></li>
+        <li><span class="who">Maintainer</span><div class="text"><h3>Release</h3><p>The dataset is published on Hugging Face for training and fine-tuning, including models that turn Malayalam and mixed-language clinical speech into English text.</p></div><span class="status">final</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="head"><h2>If something goes wrong</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mark reviewed</b> is greyed out</td><td>A segment still needs a reviewed box. Look for one with <b>Accept as is</b> buttons and no green border.</td></tr>
+        <tr><td>"Use language codes such as ml or en."</td><td>Use two or three letter codes separated by commas.</td></tr>
+        <tr><td>No <b>Submit batch</b> button</td><td>A clip is still To do. Choose <b>Next clip</b> to go to it.</td></tr>
+        <tr><td>"2 clip(s) still need review."</td><td>Open the clips marked To do and finish them.</td></tr>
+        <tr><td>"No batches are ready yet."</td><td>Ask the maintainer when the next batches are coming, and whether your account has access.</td></tr>
+        <tr><td>"already claimed this batch"</td><td>Someone got there first. Choose another batch.</td></tr>
+        <tr><td>"Hugging Face didn't accept that token"</td><td>Create a new token with the <b>Write</b> type.</td></tr>
+        <tr><td>A clip's audio won't play</td><td>Reload the page. If it still won't play, choose <b>Flag clip</b>.</td></tr>
+        <tr><td>You can't finish a batch</td><td>Tell the maintainer, who can release it for someone else.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer class="wrap"><p>Still stuck? Ask your maintainer.</p></footer>
+
+<script>
+(function () {
+  // Deterministic bars, so the recording looks the same on every load.
+  var svg = document.getElementById('wave'), W = 880, H = 132, step = 5, seed = 7;
+  var rand = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  var cuts = [0, 28 / 60, 47 / 60, 1], colors = ['--wave-a', '--wave-b', '--wave-c'], out = '';
+  for (var x = 0; x < W; x += step) {
+    var t = x / W, seg = t < cuts[1] ? 0 : t < cuts[2] ? 1 : 2;
+    var pause = Math.min(Math.abs(t - cuts[1]), Math.abs(t - cuts[2])) < .012;
+    var phrase = Math.abs(Math.sin(t * 34)) * .7 + .3;
+    var h = pause ? 3 : Math.max(5, (rand() * .75 + .25) * phrase * (H - 12));
+    out += '<rect x="' + x + '" y="' + ((H - h) / 2).toFixed(1) + '" width="3" height="' + h.toFixed(1) +
+      '" rx="1.5" style="fill:var(' + colors[seg] + ')"/>';
+  }
+  svg.innerHTML = out;
+
+})();
+</script>

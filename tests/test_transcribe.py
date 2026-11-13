@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-check for the Whisper pass — run: python3 test_transcribe.py"""
+"""Self-check for the Whisper pass — run: python3 -m tests.test_transcribe"""
 import transcribe as t
 from segment_audio import blank_segment
 

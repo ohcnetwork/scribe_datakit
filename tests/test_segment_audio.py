@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-check for segment planning — run: python3 test_segment_audio.py"""
+"""Self-check for segment planning — run: python3 -m tests.test_segment_audio"""
 from segment_audio import plan_cuts
 
 

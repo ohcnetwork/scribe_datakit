@@ -1,22 +1,19 @@
-# Reviewers only need `make review`. The rest is for the maintainer.
+# Reviewers don't need make: `uv run review_server.py` is all. The rest is for the maintainer.
 # The Hugging Face org and dataset come from .env (read by the Python scripts).
 
-.PHONY: setup review test ingest hf-export
+.PHONY: review app test ingest hf-export
 
-# One-time setup: Python and Node dependencies.
-setup:
-	python3 -m venv .venv
-	.venv/bin/pip install --quiet -r requirements-review.txt
-	cd app && npm ci --silent
-
-# Build the app and open it. Your work is kept in review_work/.
+# Same as what reviewers run. Your work is kept in review_work/.
 review:
-	@test -d .venv || $(MAKE) setup
-	cd app && npm run --silent build
-	.venv/bin/python review_server.py
+	uv run review_server.py
+
+# Rebuild app/dist after changing app/. Commit app/dist: reviewers run it without Node.
+app:
+	cd app && npm ci --silent && npm run --silent build
+	python3 -m tests.test_app_build --stamp
 
 test:
-	@for t in test_*.py; do echo "== $$t"; python3 $$t || exit 1; done
+	@for m in $(basename $(notdir $(wildcard tests/test_*.py))); do echo "== $$m"; python3 -m tests.$$m || exit 1; done
 
 # Run new files in audio/ through the pipeline. See docs/ingesting-a-collection.md.
 ingest:
@@ -25,7 +22,7 @@ ingest:
 	python3 segment_audio.py
 	python3 extract_peaks.py
 	python3 transcribe.py
-	python3 test_metadata.py
+	python3 -m tests.test_metadata
 
 # Export the corpus as a HuggingFace dataset in hf/. See docs/huggingface.md.
 hf-export:

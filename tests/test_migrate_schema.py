@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-check for migrate_schema_v2 — run: python3 test_migrate_schema.py"""
+"""Self-check for migrate_schema_v2 — run: python3 -m tests.test_migrate_schema"""
 from migrate_schema_v2 import migrate
 
 

@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """Browser test of the review app: real Chrome, real audio, fake hub.
 
-Run: python3 test_review_ui.py    (needs app dependencies: cd app && npm ci)
+Run: python3 -m tests.test_review_ui    (needs ffmpeg and cd app && npm ci; tests the
+committed build in app/dist, so run make app first if you changed app/src)
 """
 import json, os, subprocess, sys, tempfile, threading
 from http.server import ThreadingHTTPServer
 
 from review_server import Reviewer, make_handler, DIST
-from test_review_workflow import FakeHub, clip, publish
+from tests.test_review_workflow import FakeHub, clip, publish
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
-    subprocess.run(["npm", "run", "--silent", "build"], cwd=os.path.join(HERE, "app"), check=True,
-                   stdout=subprocess.DEVNULL)
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, "tone.flac")
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=300:duration=6",

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["huggingface_hub>=1.0"]
+# ///
 """Local review app: serves the React UI on 127.0.0.1 and talks to Hugging Face.
 
 Nothing is deployed. Each reviewer runs this on their own machine with their own HF
@@ -11,7 +15,7 @@ login. A batch is a chunk of recordings published in the dataset repo:
 
 The hub is the only shared state; review_admin.py merges what comes back.
 
-    python3 review_server.py            # or: make review
+    uv run review_server.py             # installs Python and huggingface_hub if needed
 """
 import argparse, json, mimetypes, os, re, sys, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

@@ -2,7 +2,7 @@
 """The whole review loop against an in-memory hub: maintainer publishes batches,
 reviewers claim and review, the maintainer merges, QA, finalises.
 
-Run: python3 test_review_workflow.py
+Run: python3 -m tests.test_review_workflow
 Same loop against a real repo: test_review_live.py
 """
 import http.client, json, os, tempfile, threading
