@@ -77,7 +77,7 @@ function Login({ repo, onDone }) {
       <h1 className="title">Connect to Hugging Face</h1>
       <p className="subtitle">Your reviews are sent to {repo} from your own account.</p>
       <ol className="steps">
-        <li>Open <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noreferrer">your access tokens</a> and create a token.</li>
+        <li>Open <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noreferrer">your access tokens</a> and create a token with the <b>Write</b> type. A Read token can see batches but can't claim them.</li>
         <li>Paste it below. It's saved on this computer only.</li>
       </ol>
       <form onSubmit={submit} className="card" style={{ padding: 18 }}>
@@ -112,7 +112,7 @@ export function Batches() {
     const poll = setInterval(() => api(`/batches/${name}/progress`)
       .then((p) => p.step && setProgress((old) => ({ ...p, since: old?.since }))).catch(() => {}), 600)
     try { await api(`/batches/${name}/claim`, 'POST'); nav(`/batch/${name}`) }
-    catch (e) { setError(e.message); setBusy(null); load() }
+    catch (e) { clearInterval(poll); setProgress(null); setBusy(null); await load(); setError(e.message) }   // after load(), which clears errors
     finally { clearInterval(poll); setProgress(null) }
   }
 
@@ -123,7 +123,9 @@ export function Batches() {
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
         <div style={{ flex: 1 }}>
           <h1 className="title">Review batches</h1>
-          <p className="subtitle">Signed in as {state.user}, reviewing{' '}
+          <p className="subtitle">Signed in as {state.user}{' '}
+            (<button type="button" className="link-btn" onClick={() => { setError(null); setState({ ...state, user: null }) }} disabled={!!busy}>Change token</button>),
+            reviewing{' '}
             <a className="ext-link" href={hf.repo(state.repo)} target="_blank" rel="noreferrer">{state.repo}<ExternalLink size={11} /></a>.
             {' '}Claim a batch to download it and start reviewing.</p>
         </div>

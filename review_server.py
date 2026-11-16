@@ -265,9 +265,20 @@ class Reviewer:
         mine = next((c for c in live if c["author"] == user), None)
         if live and live[0] is not mine:
             raise ApiError(409, f"{live[0]['author']} already claimed this batch.")
-        if not mine:
+        if mine:
+            num = mine["num"]
+        else:
             self._step(batch, "Opening your claim (a draft pull request)")
-        num = mine["num"] if mine else self.hub.open_claim(batch)
+            try:
+                num = self.hub.open_claim(batch)
+            except Exception as e:   # they could list the batches, so a refusal here is the token
+                if getattr(getattr(e, "response", None), "status_code", None) in (401, 403):
+                    print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+                    raise ApiError(403, "Hugging Face didn't let your token open a pull request, "
+                                   "which is how a claim is made. The token is probably read-only. "
+                                   "Create one with the Write type, then choose Change token and "
+                                   "paste it in.")
+                raise
         if not mine:      # two people can claim at once: the lowest PR number wins
             self._step(batch, "Making sure your claim came first")
             live = [c for c in self.hub.list_claims()

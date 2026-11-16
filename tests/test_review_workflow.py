@@ -227,6 +227,27 @@ def test_released_claim_is_available_again():
         bob.claim(batch)
 
 
+def test_read_only_token_says_so_when_claiming():
+    with tempfile.TemporaryDirectory() as work:
+        hub = FakeHub()
+        batch = publish(hub, {"clips": [clip("a")]})[0]["name"]
+        ann_hub = hub.as_user("ann")
+
+        def refused(b):          # what Hugging Face does for a read-only token
+            e = Exception("403 Forbidden")
+            e.response = type("R", (), {"status_code": 403})()
+            raise e
+
+        ann_hub.open_claim = refused
+        ann = Reviewer(ann_hub, work)
+        try:
+            ann.claim(batch)
+            raise AssertionError("claim should fail")
+        except ApiError as e:
+            assert e.status == 403 and "Write" in e.message, e.message
+        assert not hub.prs and not ann.progress
+
+
 def test_login():
     with tempfile.TemporaryDirectory() as work:
         hub = FakeHub()
